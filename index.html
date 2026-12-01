@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eslam Amen | Senior Graphic Designer</title>
+<meta name="description" content="Eslam Amen is a senior graphic designer based in Saudi Arabia, working on brand identity, social and digital campaigns, event branding, packaging and large-format print.">
+<meta property="og:title" content="Eslam Amen | Senior Graphic Designer">
+<meta property="og:description" content="Brand identity, campaigns, event branding, packaging and large-format print. Based in Saudi Arabia.">
+<meta property="og:image" content="photo.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111C33;
+    --text: #2A303C;
+    --muted: #697080;
+    --accent: #B0502A;
+    --rule: #DCDFE6;
+    --paper: #FFFFFF;
+    --tint: #F5F2EC;
+    --wrap: 1120px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+
+  /* Nav */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand { font-family: "Instrument Serif", Georgia, serif; font-size: 26px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .nav nav { display: flex; align-items: center; gap: 28px; }
+  .nav nav a { font-size: 14px; font-weight: 500; text-decoration: none; color: var(--text); }
+  .nav nav a:hover { color: var(--accent); }
+  .btn {
+    display: inline-block;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: 6px;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    transition: background .15s, color .15s;
+  }
+  .btn:hover { background: var(--ink); color: #fff; }
+  .btn.solid { background: var(--ink); color: #fff; }
+  .btn.solid:hover { background: var(--accent); border-color: var(--accent); }
+  .nav .btn { padding: 8px 16px; }
+
+  /* Hero */
+  .hero { padding: 84px 0 92px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 340px; gap: 72px; align-items: center; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+  h1 {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(64px, 10vw, 132px);
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin: 14px 0 26px;
+  }
+  .lede { font-size: 20px; line-height: 1.55; max-width: 34em; }
+  .lede strong { color: var(--ink); font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .status { margin-top: 28px; font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2E9E5B; flex: 0 0 auto; }
+  .portrait { border-radius: 8px; width: 100%; aspect-ratio: 5 / 6; object-fit: cover; }
+
+  /* Sections */
+  section { padding: 84px 0; border-top: 1px solid var(--rule); }
+  section.tinted { background: var(--tint); border-top: 0; }
+  .label { font-size: 13px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+  h2 {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.05;
+    color: var(--ink);
+    margin: 10px 0 44px;
+    max-width: 16em;
+  }
+
+  /* Expertise */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 48px; }
+  .skill { padding: 22px 0; border-top: 1px solid #DDD6C9; display: flex; gap: 18px; align-items: baseline; }
+  .skill span { font-size: 13px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .skill b { font-size: 18px; font-weight: 500; color: var(--ink); }
+
+  /* Work */
+  #work[hidden] { display: none; }
+  .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .work-grid figure { margin: 0; }
+  .work-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: var(--tint); }
+  .work-grid figcaption { margin-top: 12px; font-size: 15px; }
+  .work-grid figcaption b { display: block; color: var(--ink); font-weight: 600; }
+  .work-grid figcaption span { color: var(--muted); }
+
+  /* Experience */
+  .job { display: grid; grid-template-columns: 170px 1fr; gap: 32px; padding: 30px 0; border-top: 1px solid var(--rule); }
+  .job:last-child { border-bottom: 1px solid var(--rule); }
+  .job .when { font-size: 15px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 4px; }
+  .job h3 { font-size: 22px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .job .org { margin-top: 2px; font-size: 16px; color: var(--muted); }
+  .job .org b { color: var(--ink); font-weight: 600; }
+  .job p { margin-top: 12px; max-width: 44em; }
+
+  /* Two columns */
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+  .cols2 h3 { font-size: 13px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); margin-bottom: 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { font-size: 14px; font-weight: 500; color: var(--ink); background: #FBFAF7; border: 1px solid #CFC7B8; border-radius: 5px; padding: 6px 12px; }
+  .plain { list-style: none; }
+  .plain li { padding: 12px 0; border-top: 1px solid #DDD6C9; }
+  .plain li b { display: block; color: var(--ink); font-weight: 600; }
+  .plain li span { color: var(--muted); font-size: 15px; }
+  .sub { margin-top: 36px; }
+
+  /* Contact */
+  .contact { background: var(--ink); color: #D5DAE6; border-top: 0; }
+  .contact .label { color: #E39A76; }
+  .contact h2 { color: #fff; margin-bottom: 30px; }
+  .mail {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: clamp(28px, 4.6vw, 54px);
+    color: #fff;
+    text-decoration-color: #E39A76;
+    text-underline-offset: 8px;
+    text-decoration-thickness: 2px;
+    overflow-wrap: anywhere;
+  }
+  .contact .row { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 38px; font-size: 16px; }
+  .contact .row a { color: #fff; }
+  .contact .btn { border-color: #fff; color: #fff; }
+  .contact .btn:hover { background: #fff; color: var(--ink); }
+  footer { background: var(--ink); color: #8590A8; font-size: 14px; padding: 0 0 36px; }
+  footer .wrap { border-top: 1px solid #2A3654; padding-top: 24px; }
+
+  @media (max-width: 860px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 20px; }
+    .nav nav a:not(.btn) { display: none; }
+    .hero { padding: 48px 0 60px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .portrait { max-width: 300px; order: -1; }
+    .lede { font-size: 18px; }
+    section { padding: 60px 0; }
+    h2 { margin-bottom: 30px; }
+    .grid3 { grid-template-columns: 1fr; }
+    .work-grid { grid-template-columns: 1fr; }
+    .job { grid-template-columns: 1fr; gap: 6px; padding: 24px 0; }
+    .cols2 { grid-template-columns: 1fr; gap: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Eslam Amen</a>
+    <nav>
+      <a href="#expertise">Expertise</a>
+      <a href="#work" id="nav-work" hidden>Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" href="Eslam-Amen-CV.pdf" download>Download CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Senior Graphic Designer</div>
+        <h1>Eslam Amen</h1>
+        <p class="lede">
+          Senior graphic designer with <strong>8+ years of experience</strong> across the UAE and Saudi Arabia.
+          I build brand identities, social and digital campaigns, event branding, packaging and print,
+          from first concept to press-ready artwork and large-format output.
+        </p>
+        <div class="cta">
+          <a class="btn solid" href="mailto:eslamamen001@gmail.com">Email me</a>
+          <a class="btn" href="Eslam-Amen-CV.pdf" download>Download CV</a>
+        </div>
+        <div class="status">Based in Jeddah, Saudi Arabia | Valid Saudi Iqama, transferable</div>
+      </div>
+      <img class="portrait" src="photo.jpg" alt="Portrait of Eslam Amen" width="600" height="720">
+    </div>
+  </div>
+
+  <section class="tinted" id="expertise">
+    <div class="wrap">
+      <div class="label">Expertise</div>
+      <h2>What I do</h2>
+      <div class="grid3">
+        <div class="skill"><span>01</span><b>Brand &amp; visual identity</b></div>
+        <div class="skill"><span>02</span><b>Social &amp; campaign creative</b></div>
+        <div class="skill"><span>03</span><b>Advertising &amp; promotional design</b></div>
+        <div class="skill"><span>04</span><b>Event &amp; venue branding</b></div>
+        <div class="skill"><span>05</span><b>Packaging &amp; label design</b></div>
+        <div class="skill"><span>06</span><b>Print, outdoor &amp; billboard</b></div>
+        <div class="skill"><span>07</span><b>Plotter &amp; UV printer operation</b></div>
+        <div class="skill"><span>08</span><b>Photography &amp; retouching</b></div>
+        <div class="skill"><span>09</span><b>Web &amp; app interface visuals</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected work. This section stays hidden until projects are added to the WORK list at the bottom of this file. -->
+  <section id="work" hidden>
+    <div class="wrap">
+      <div class="label">Selected work</div>
+      <h2>Recent projects</h2>
+      <div class="work-grid" id="work-grid"></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="label">Experience</div>
+      <h2>Where I have worked</h2>
+
+      <div class="job">
+        <div class="when">2024 - Present</div>
+        <div>
+          <h3>Senior Graphic Designer</h3>
+          <div class="org"><b>ADx Marketing</b> | Riyadh, Saudi Arabia</div>
+          <p>Social media campaigns, digital advertising, campaign concepts and key visuals, and client brand identities for a digital marketing and creative agency.</p>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">2022 - 2024</div>
+        <div>
+          <h3>Senior Graphic Designer</h3>
+          <div class="org"><b>Sela</b> | Riyadh, Saudi Arabia</div>
+          <p>Event branding and key visuals, large-format artwork for backdrops, signage, wayfinding and venues, and promotional material in Arabic and English.</p>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">2020 - 2022</div>
+        <div>
+          <h3>Senior Graphic Designer</h3>
+          <div class="org"><b>Legend1st Digital Marketing Agency</b> | Dubai, UAE</div>
+          <p>Brand identities for agency clients, social media content and advertising campaigns, and website and landing-page visuals.</p>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">2018 - 2020</div>
+        <div>
+          <h3>Senior Graphic Designer</h3>
+          <div class="org"><b>Prism Digital</b> | Dubai, UAE</div>
+          <p>Corporate identities, stationery, books, brochures, flyers and packaging, alongside social media artwork and email campaigns.</p>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">2016 - 2018</div>
+        <div>
+          <h3>Graphic Designer, then Senior Graphic Designer</h3>
+          <div class="org"><b>ENH Marketing</b> | Dubai, UAE</div>
+          <p>Social media posts, advertising and print materials for agency clients, progressing to leading projects from brief to final artwork.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tinted">
+    <div class="wrap cols2">
+      <div>
+        <h3>Tools</h3>
+        <div class="chips">
+          <span>Illustrator</span><span>Photoshop</span><span>InDesign</span><span>Lightroom</span>
+          <span>After Effects</span><span>Premiere Pro</span><span>Adobe XD</span><span>Dimension</span>
+          <span>Acrobat</span><span>CorelDRAW</span>
+        </div>
+        <h3 class="sub">Print production</h3>
+        <div class="chips">
+          <span>Plotters</span><span>UV printers</span><span>Digital printing machines</span><span>Press-ready files</span>
+        </div>
+        <h3 class="sub">Languages</h3>
+        <div class="chips"><span>Arabic | Native</span><span>English | Fluent</span></div>
+      </div>
+      <div>
+        <h3>Education</h3>
+        <ul class="plain">
+          <li><b>Computer Science</b><span>MSA University, Egypt</span></li>
+          <li><b>Graphic Design Specialization</b><span>Cairo Institute of the Arts</span></li>
+          <li><b>Graphic Design &amp; Illustration</b><span>Rhode Cairo School of Design</span></li>
+          <li><b>English Language Course</b><span>Cairo Higher Institute of Languages</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="label">Contact</div>
+      <h2>Have a role or a project in mind?</h2>
+      <a class="mail" href="mailto:eslamamen001@gmail.com">eslamamen001@gmail.com</a>
+      <div class="row">
+        <a href="https://www.linkedin.com/in/eslam-amen-in" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="Eslam-Amen-CV.pdf" download>Download CV (PDF)</a>
+        <span>Jeddah, Saudi Arabia</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Eslam Amen | Senior Graphic Designer</div>
+</footer>
+
+<script>
+  // SELECTED WORK
+  // Put images in the "work" folder, then add one line per project here.
+  // Example:
+  //   { image: "work/brand-identity.jpg", title: "Project name", note: "Brand identity" },
+  const WORK = [
+  ];
+
+  if (WORK.length) {
+    const grid = document.getElementById("work-grid");
+    for (const item of WORK) {
+      const fig = document.createElement("figure");
+      const img = document.createElement("img");
+      img.src = item.image;
+      img.alt = item.title || "";
+      img.loading = "lazy";
+      const cap = document.createElement("figcaption");
+      const b = document.createElement("b");
+      b.textContent = item.title || "";
+      const s = document.createElement("span");
+      s.textContent = item.note || "";
+      cap.append(b, s);
+      fig.append(img, cap);
+      grid.append(fig);
+    }
+    document.getElementById("work").hidden = false;
+    document.getElementById("nav-work").hidden = false;
+  }
+</script>
+</body>
+</html>
